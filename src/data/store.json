@@ -1,0 +1,121 @@
+{
+  "store": {
+    "url": "https://meushotz.com.br",
+    "cdn": "https://meushotz.com.br/cdn/shop/files/",
+    "currency": "BRL",
+    "freeShippingThreshold": 12990,
+    "unitsPerBox": 6,
+    "sellingPlan": {
+      "id": 7654965445,
+      "label": "Assine e economize",
+      "percentage": 15
+    },
+    "contactEmail": "contato@meushotz.com.br",
+    "whatsappUrl": "",
+    "instagramUrl": "",
+    "announcements": [
+      "10% OFF na primeira compra",
+      "Frete grátis acima de R$129,90",
+      "Primeiro shot de proteína do Brasil"
+    ]
+  },
+  "products": {
+    "frutas-tropicais": {
+      "handle": "shot-frutas-amarelas",
+      "title": "SHOTZ FRUTAS TROPICAIS",
+      "flavor": "Frutas Tropicais",
+      "accent": "#f5b301",
+      "accentText": "#111111",
+      "accentLight": "#ffc933",
+      "dark": "#1b2030",
+      "icon": "Frutas_tropicais_amarelas_brilhantes.png",
+      "tile": "Shotz_Tropical_entre_Frutas_Citricas.png",
+      "bottle": "bottle-tropical",
+      "reviews": 21,
+      "media": [
+        "hf_20261118_124227_58ee74b9-6a03-4fc8-aae4-044dbf78b17c.png",
+        "Comparativo_Shotz__Adeus_ao_Shake_1.png",
+        "Shotz_Tropical_entre_Frutas_Citricas.png",
+        "hf_20261009_132940_abc3020f-f798-49b0-bda0-33ccfe4ea751.png",
+        "Frutas_tropicais_amarelas_brilhantes_2fa26537-f3f1-4ec9-97d1-314b064a7180.png"
+      ],
+      "variants": [
+        {
+          "id": 46217103343813,
+          "sku": "FT",
+          "boxes": 1,
+          "price": 9900,
+          "compareAt": null,
+          "subPrice": 8415
+        },
+        {
+          "id": 46217103376581,
+          "sku": "2-FT",
+          "boxes": 2,
+          "price": 15480,
+          "compareAt": null,
+          "subPrice": 13158
+        },
+        {
+          "id": 46217103409349,
+          "sku": "3-FT",
+          "boxes": 3,
+          "price": 21420,
+          "compareAt": null,
+          "subPrice": 18207
+        }
+      ]
+    },
+    "cranberry": {
+      "handle": "shotz-cranberry",
+      "title": "SHOTZ CRANBERRY",
+      "flavor": "Cranberry",
+      "accent": "#d9186b",
+      "accentText": "#ffffff",
+      "accentLight": "#ff8ab3",
+      "dark": "#4b0f24",
+      "icon": "Cranberries_brilhantes_com_folhas_verdes.png",
+      "tile": "hf_20261113_165357_04529fba-58e4-4d68-bee0-1a08e55e19c2.png",
+      "bottle": "bottle-cranberry",
+      "reviews": null,
+      "media": [
+        "hf_20261118_124203_1cf2f054-a258-4093-bbc1-1867aa71b88d.png",
+        "AnuncioShotZCranberryemVermelho.png",
+        "hf_20261113_165357_04529fba-58e4-4d68-bee0-1a08e55e19c2.png",
+        "Cranberries_brilhantes_com_folhas_verdes.png"
+      ],
+      "variants": [
+        {
+          "id": 51007209275589,
+          "sku": "CR",
+          "boxes": 1,
+          "price": 5000,
+          "compareAt": null,
+          "subPrice": 4250
+        },
+        {
+          "id": 51007209308357,
+          "sku": "2-CR",
+          "boxes": 2,
+          "price": 5000,
+          "compareAt": 10000,
+          "subPrice": 4250
+        },
+        {
+          "id": 51007209341125,
+          "sku": "3-CR",
+          "boxes": 3,
+          "price": 5000,
+          "compareAt": 15000,
+          "subPrice": 4250
+        }
+      ]
+    }
+  },
+  "kit": {
+    "title": "Kit experimentação",
+    "icon": "CaixametalicaprateadaShotzsaborcranberry.png",
+    "available": false,
+    "url": "https://meushotz.com.br/products/kit-experimentacao"
+  }
+}

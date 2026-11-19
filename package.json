@@ -1,0 +1,14 @@
+{
+  "name": "shotz-v2",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Site SHOTZ v2 (layout de loja de shot de proteína) com checkout na loja Shopify",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "node scripts/build.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

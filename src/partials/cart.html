@@ -1,0 +1,31 @@
+<div class="cart" id="cart" data-cart hidden>
+  <div class="cart__overlay" data-cart-close></div>
+  <section class="cart__panel" role="dialog" aria-modal="true" aria-labelledby="cart-title" tabindex="-1" data-cart-panel>
+    <header class="cart__head">
+      <h2 id="cart-title">Seu carrinho</h2>
+      <button class="icon-btn" type="button" data-cart-close aria-label="Fechar carrinho"><svg class="ic"><use href="#i-x"/></svg></button>
+    </header>
+    <div class="cart__ship" data-ship>
+      <p data-ship-text></p>
+      <div class="cart__bar" role="progressbar" aria-label="Progresso para frete grátis" aria-valuemin="0" aria-valuemax="100" data-ship-bar><span></span></div>
+    </div>
+    <div class="cart__body">
+      <ul class="cart__lines" data-cart-lines></ul>
+      <div class="cart__empty" data-cart-empty>
+        <p>Seu carrinho está vazio.</p>
+        <a class="btn btn--blue" href="/produto/frutas-tropicais" data-cart-close>Escolher meu SHOTZ</a>
+      </div>
+      <div class="cart__more" data-cart-more hidden>
+        <h3>Experimente também</h3>
+        <ul data-cart-more-list></ul>
+      </div>
+    </div>
+    <footer class="cart__foot" data-cart-foot>
+      <div class="cart__total"><span>Subtotal</span><strong data-cart-subtotal>R$ 0,00</strong></div>
+      <p class="cart__save" data-cart-save></p>
+      <a class="btn btn--blue btn--block btn--lg" href="https://meushotz.com.br/cart" data-checkout><svg class="ic"><use href="#i-lock"/></svg>Finalizar compra</a>
+      <p class="cart__note">Frete e cupons são calculados no checkout seguro da loja SHOTZ.</p>
+    </footer>
+  </section>
+</div>
+<p class="sr" aria-live="polite" data-announcer></p>

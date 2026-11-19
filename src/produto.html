@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}} | SHOTZ</title>
+<meta name="description" content="{{title}}: 23g de proteína em 100ml, 95 kcal, zero gordura, zero lactose e zero adição de açúcares. Compra única ou assinatura com 15% de desconto.">
+<link rel="canonical" href="https://meushotz.com.br/products/{{handle}}">
+<meta property="og:type" content="product">
+<meta property="og:title" content="{{title}}">
+<meta property="og:image" content="{{ogImage}}">
+<meta name="theme-color" content="#f4f1ea">
+<link rel="icon" href="https://meushotz.com.br/cdn/shop/files/Design_sem_nome_6.png?width=64">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://meushotz.com.br">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="/css/style.css">
+{{jsonld}}
+</head>
+<body data-page="product" data-product="{{key}}">
+<!-- @include sprite -->
+<!-- @include header -->
+
+<main id="conteudo">
+  <section class="pdp">
+    <div class="wrap pdp__grid">
+      <div class="pdp__media">
+        <div class="pdp__gallery">
+        <div class="gal" data-gallery>
+          <p class="gal__flag">Assine e economize 15%</p>
+          <div class="gal__track" data-gal-track tabindex="0" aria-label="Fotos do produto. Use as setas para trocar.">{{galleryMain}}</div>
+          <button class="gal__arrow gal__arrow--prev" type="button" data-gal-prev aria-label="Foto anterior"><svg class="ic"><use href="#i-left"/></svg></button>
+          <button class="gal__arrow gal__arrow--next" type="button" data-gal-next aria-label="Próxima foto"><svg class="ic"><use href="#i-right"/></svg></button>
+        </div>
+        <div class="gal__thumbs">{{galleryThumbs}}</div>
+        </div>
+
+        <div class="pdp__extra">
+        <div class="diff">
+          <div class="diff__copy">
+            <p class="diff__title">O que faz a Shotz ser diferente?</p>
+            <p class="diff__sub">Proteína enriquecida com todos os aminoácidos essenciais</p>
+          </div>
+          <ul class="diff__grid">
+            <li><b>+5g</b><span>EAA</span></li>
+            <li><b>+2,5g</b><span>BCAA</span></li>
+            <li><b>+1,2g</b><span>Leucina</span></li>
+          </ul>
+        </div>
+
+        <details class="nutri">
+          <summary>Ver ingredientes e informações nutricionais<svg class="ic"><use href="#i-chevron"/></svg></summary>
+          <div class="nutri__body">
+            <h3>Ingredientes</h3>
+            <p>Água, colágeno hidrolisado, mix exclusivo de aminoácidos (L-leucina, L-valina, L-isoleucina, L-lisina, L-fenilalanina, L-metionina, L-histidina, L-treonina, L-triptofano e L-cistina), acidulantes ácido cítrico e ácido málico, aromatizantes, edulcorante sucralose, conservantes benzoato de sódio e sorbato de potássio, corante betacaroteno.</p>
+            <p><b>NÃO CONTÉM GLÚTEN.</b><br><b>ALÉRGICOS: PODE CONTER SOJA.</b></p>
+            <h3>Informações nutricionais</h3>
+            <p>Por unidade (100ml): 23g de proteína, 95 kcal, 0,8g de carboidratos, zero gordura, zero lactose e zero adição de açúcares.</p>
+            <p>Validade: 12 meses. Manter em local seco, fresco e ao abrigo da luz. Após aberto, consumir imediatamente.</p>
+          </div>
+        </details>
+        </div>
+      </div>
+
+      <form class="bb" data-buybox novalidate>
+        {{reviews}}
+        <h1 class="bb__title">{{title}}</h1>
+        <ul class="bb__stats" aria-label="Por shot">
+          <li><b>23g</b> de proteína</li>
+          <li><b>95</b> kcal</li>
+          <li><b>0.8g</b> de carboidratos</li>
+        </ul>
+        <ul class="bb__claims" aria-label="Destaques">
+          <li><svg class="ic"><use href="#i-check"/></svg>Zero gordura</li>
+          <li><svg class="ic"><use href="#i-check"/></svg>Zero lactose</li>
+          <li><svg class="ic"><use href="#i-check"/></svg>Zero adição de açúcares</li>
+        </ul>
+
+        <fieldset class="bb__group">
+          <legend class="bb__rule"><span>Escolha a quantidade</span></legend>
+          <div class="tiers" data-tiers></div>
+          <p class="tiers__hint" data-tier-hint></p>
+        </fieldset>
+
+        <fieldset class="bb__group">
+          <legend class="bb__legend">Sabor: <b>{{flavor}}</b></legend>
+          <div class="flv-row">{{flavorOptions}}</div>
+        </fieldset>
+
+        <fieldset class="bb__group">
+          <legend class="bb__legend">Frequência</legend>
+          <label class="plan"><input class="plan__input" type="radio" name="plan" value="sub"><span class="plan__card">
+            <span class="plan__top"><span class="plan__radio" aria-hidden="true"></span><span class="plan__name">Assine e economize</span><span class="plan__badge">Economize 15%</span><span class="plan__price" data-freq-price="sub"></span></span>
+            <span class="plan__meta" data-freq-meta="sub"></span>
+            <span class="plan__note">Entrega todo mês. As condições da assinatura aparecem no checkout, antes de confirmar.</span>
+          </span></label>
+          <label class="plan"><input class="plan__input" type="radio" name="plan" value="once" checked><span class="plan__card">
+            <span class="plan__top"><span class="plan__radio" aria-hidden="true"></span><span class="plan__name">Compra única</span><span class="plan__price" data-freq-price="once"></span></span>
+            <span class="plan__meta" data-freq-meta="once"></span>
+          </span></label>
+        </fieldset>
+
+        <button class="btn btn--blue btn--block btn--xl bb__add" type="submit" data-add><svg class="ic"><use href="#i-cart"/></svg><span data-add-label>Adicionar ao carrinho</span></button>
+        <p class="bb__ship" data-bb-ship><svg class="ic"><use href="#i-truck"/></svg><span></span></p>
+
+        <section class="about" aria-labelledby="about-title">
+          <h2 id="about-title">Sobre o produto</h2>
+          <p>A Shotz é diferente de qualquer proteína que você já experimentou. É um shot proteico com 23g de proteína e todos os aminoácidos essenciais em uma garrafa de 100ml, criado para rotinas corridas, viagens, longos turnos de trabalho, dias de pouco apetite e tudo mais. Tem sabor de suco e não tem textura arenosa.</p>
+          <ul>
+            <li><svg class="ic"><use href="#i-check"/></svg>23g de proteína por shot</li>
+            <li><svg class="ic"><use href="#i-check"/></svg>Apenas 95kcal por shot</li>
+            <li><svg class="ic"><use href="#i-check"/></svg>0.8g de carboidratos por shot</li>
+            <li><svg class="ic"><use href="#i-check"/></svg>Zero gordura e zero lactose</li>
+            <li><svg class="ic"><use href="#i-check"/></svg>Zero adição de açúcares</li>
+          </ul>
+        </section>
+      </form>
+    </div>
+  </section>
+
+  <!-- @include goles -->
+  <!-- @include rotina -->
+
+  <section class="sec vs" aria-labelledby="vs-title">
+    <div class="wrap">
+      <div class="vs__head">
+        <h2 id="vs-title" class="h2 h2--xl">Nós contra eles</h2>
+        <p>Shotz vs. whey tradicional vs. bebidas de colágeno</p>
+      </div>
+      <!-- @include compare -->
+    </div>
+  </section>
+
+  <!-- @include faq -->
+</main>
+
+<div class="sticky" data-sticky aria-hidden="true" inert>
+  <img class="sticky__img" src="{{thumb}}" alt="" width="44" height="44">
+  <div class="sticky__info"><b>{{title}}</b><span data-sticky-meta></span></div>
+  <strong class="sticky__price" data-sticky-price></strong>
+  <button class="btn btn--blue" type="button" data-sticky-add><svg class="ic"><use href="#i-cart"/></svg><span>Adicionar</span></button>
+</div>
+
+<!-- @include footer -->
+<!-- @include cart -->
+<!-- @include data -->
+<script type="module" src="/js/main.js"></script>
+</body>
+</html>
