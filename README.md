@@ -33,7 +33,7 @@ Abra http://localhost:3000. Ao salvar um arquivo em `src/`, o site é gerado de 
 
 ## Visual e movimento
 
-- **Tipografia:** títulos em Bricolage Grotesque (condensada, caixa alta), destaques em Instrument Serif itálica (use `<em>` dentro do título), texto em Geist e rótulos pequenos em Geist Mono. As fontes são carregadas em `src/partials/head.html`.
+- **Tipografia:** títulos em Outfit (caixa alta); texto, rótulos pequenos e destaques em Plus Jakarta Sans. O destaque é a versão itálica leve: use `<em>` dentro do título. As fontes são carregadas em `src/partials/head.html`.
 - **Cores e curvas:** ficam no topo de `src/css/style.css` (`:root`). As três curvas de animação são `--ease-out`, `--ease-in-out` e `--ease-drawer`.
 - **Entradas ao rolar:** basta marcar o HTML. `data-reveal` (sobe e aparece), `data-reveal="fade"`, `data-reveal="clip"` (foto ou vídeo abre de cima para baixo), `data-stagger` (os filhos entram em sequência) e `data-fill` (o texto acende conforme a rolagem). Títulos com a classe `h2` sobem palavra por palavra sozinhos.
 - **Regras seguidas:** só `transform`, `opacity` e `clip-path` são animados; efeitos de hover valem apenas para mouse; quem pede "reduzir movimento" no sistema recebe só transições de opacidade.
