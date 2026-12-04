@@ -10,15 +10,10 @@
 <meta property="og:title" content="{{title}}">
 <meta property="og:image" content="{{ogImage}}">
 <meta name="theme-color" content="#f4f1ea">
-<link rel="icon" href="https://meushotz.com.br/cdn/shop/files/Design_sem_nome_6.png?width=64">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://meushotz.com.br">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="/css/style.css">
+<!-- @include head -->
 {{jsonld}}
 </head>
-<body data-page="product" data-product="{{key}}">
+<body data-page="product" data-product="{{key}}" style="--acc:{{accent}};--acc-ink:{{accentText}}">
 <!-- @include sprite -->
 <!-- @include header -->
 
@@ -26,7 +21,7 @@
   <section class="pdp">
     <div class="wrap pdp__grid">
       <div class="pdp__media">
-        <div class="pdp__gallery">
+        <div class="pdp__gallery" data-reveal="fade">
         <div class="gal" data-gallery>
           <p class="gal__flag">Assine e economize 15%</p>
           <div class="gal__track" data-gal-track tabindex="0" aria-label="Fotos do produto. Use as setas para trocar.">{{galleryMain}}</div>
@@ -63,7 +58,7 @@
         </div>
       </div>
 
-      <form class="bb" data-buybox novalidate>
+      <form class="bb" data-buybox novalidate data-reveal>
         {{reviews}}
         <h1 class="bb__title">{{title}}</h1>
         <ul class="bb__stats" aria-label="Por shot">
@@ -124,9 +119,9 @@
 
   <section class="sec vs" aria-labelledby="vs-title">
     <div class="wrap">
-      <div class="vs__head">
-        <h2 id="vs-title" class="h2 h2--xl">Nós contra eles</h2>
-        <p>Shotz vs. whey tradicional vs. bebidas de colágeno</p>
+      <div class="sec-head">
+        <h2 id="vs-title" class="h2 h2--xl">Nós <em>contra</em> eles</h2>
+        <p data-reveal>Shotz vs. whey tradicional vs. bebidas de colágeno</p>
       </div>
       <!-- @include compare -->
     </div>

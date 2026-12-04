@@ -12,6 +12,7 @@ const img = (file, w) => `${STORE.cdn}${file}?width=${w}`;
 const plural = (n, a, b) => `${n} ${n === 1 ? a : b}`;
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const shotsOf = (v) => v.boxes * STORE.unitsPerBox;
+const EASE_OUT = 'cubic-bezier(0.23, 1, 0.32, 1)';
 
 function store(key, value) {
   try {
@@ -135,7 +136,7 @@ const Drawer = {
   hide() {
     if (!this.open) return;
     this.open = false; this.el.classList.remove('is-open'); document.body.classList.remove('locked');
-    setTimeout(() => { if (!this.open) this.el.hidden = true; }, reduceMotion ? 0 : 400);
+    setTimeout(() => { if (!this.open) this.el.hidden = true; }, reduceMotion ? 0 : 320);
     this.last?.focus?.({ preventScroll: true });
   },
   init() {
@@ -185,13 +186,18 @@ function initChrome() {
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu && !menu.hidden) setMenu(false); });
 
   const track = $('[data-ann-track]'); const msgs = STORE.announcements; let i = 0; let paused = false;
-  const show = () => { if (track) track.textContent = msgs[i]; };
+  const show = (animate) => {
+    if (!track) return;
+    track.textContent = msgs[i];
+    // troca com leve desfoque: os dois textos leem como um só objeto mudando
+    if (animate && !reduceMotion) track.animate([{ opacity: 0, transform: 'translateY(6px)', filter: 'blur(2px)' }, { opacity: 1, transform: 'none', filter: 'blur(0)' }], { duration: 400, easing: EASE_OUT });
+  };
   show();
-  $('[data-ann-prev]')?.addEventListener('click', () => { i = (i - 1 + msgs.length) % msgs.length; show(); });
-  $('[data-ann-next]')?.addEventListener('click', () => { i = (i + 1) % msgs.length; show(); });
+  $('[data-ann-prev]')?.addEventListener('click', () => { i = (i - 1 + msgs.length) % msgs.length; show(true); });
+  $('[data-ann-next]')?.addEventListener('click', () => { i = (i + 1) % msgs.length; show(true); });
   track?.parentElement.addEventListener('mouseenter', () => { paused = true; });
   track?.parentElement.addEventListener('mouseleave', () => { paused = false; });
-  if (!reduceMotion) setInterval(() => { if (!paused && !document.hidden) { i = (i + 1) % msgs.length; show(); } }, 4500);
+  if (!reduceMotion) setInterval(() => { if (!paused && !document.hidden) { i = (i + 1) % msgs.length; show(true); } }, 4500);
 
   const wa = $('[data-whatsapp]'); if (wa && STORE.whatsappUrl) { wa.href = STORE.whatsappUrl; wa.hidden = false; }
 
@@ -237,10 +243,12 @@ function initHome() {
     const min = Math.min(...p.variants.map((v) => v.price));
     const varies = new Set(p.variants.map((v) => v.price)).size > 1;
     return `<article class="pc" style="--pc-bg:${p.dark};--acc:${p.accent};--acc-ink:${p.accentText};--acc-light:${p.accentLight}">
-      <span class="pc__badge">${p.flavor}</span>
-      <h3 class="pc__title">SHOTZ <span>${p.flavor}</span></h3>
-      ${p.reviews ? `<p class="pc__reviews"><span aria-hidden="true">${stars}</span>${p.reviews} avaliações na loja</p>` : ''}
-      <img class="pc__bottle" src="/img/${p.bottle}-400.webp" srcset="/img/${p.bottle}-200.webp 200w, /img/${p.bottle}-400.webp 400w" sizes="(min-width: 750px) 190px, 130px" alt="" width="400" height="984" loading="lazy">
+      <div class="pc__top">
+        <span class="pc__badge">${p.flavor}</span>
+        ${p.reviews ? `<p class="pc__reviews"><span aria-hidden="true">${stars}</span>${p.reviews} avaliações na loja</p>` : ''}
+      </div>
+      <h3 class="pc__title"><small>Shotz</small><span>${p.flavor}</span></h3>
+      <div class="pc__art drift"><img class="pc__bottle" src="/img/${p.bottle}-400.webp" srcset="/img/${p.bottle}-200.webp 200w, /img/${p.bottle}-400.webp 400w" sizes="(min-width: 750px) 262px, 130px" alt="" width="400" height="984" loading="lazy"></div>
       <ul class="pc__stats">
         <li><b>23g</b><span>Proteína</span></li>
         <li><b>95</b><span>kcal</span></li>
@@ -373,8 +381,77 @@ function initProduct() {
   }
 }
 
+/* ---------------- Movimento ----------------
+   Entradas acontecem uma vez, quando o bloco entra na tela. Os atrasos encolhem a cada item
+   (0, 95, 164, 213 ms...) para o grupo ler como uma onda, não como uma fila. */
+const waveDelay = (i, base = 340, k = 0.72) => Math.round(base * (1 - k ** i));
+
+function splitWords(el, cls) {
+  const out = [];
+  const walk = (node) => {
+    [...node.childNodes].forEach((n) => {
+      if (n.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach((part) => {
+          if (!part) return;
+          if (/^\s+$/.test(part)) { frag.append(' '); return; }
+          const w = document.createElement('span'); w.className = cls;
+          if (cls === 'w') { const inner = document.createElement('span'); inner.textContent = part; w.append(inner); out.push(inner); }
+          else { w.textContent = part; out.push(w); }
+          frag.append(w);
+        });
+        n.replaceWith(frag);
+      } else if (n.nodeType === 1 && n.tagName !== 'BR' && !n.classList.contains('sr')) walk(n);
+    });
+  };
+  walk(el);
+  return out;
+}
+
+function initMotion() {
+  $$('main .h2, [data-split]').forEach((h) => {
+    h.setAttribute('data-split', '');
+    splitWords(h, 'w').forEach((w, i) => w.style.setProperty('--d', `${waveDelay(i, 300, 0.8)}ms`));
+  });
+  $$('[data-fill]').forEach((p) => {
+    const words = splitWords(p, 'fw');
+    p.style.setProperty('--n', words.length);
+    words.forEach((w, i) => w.style.setProperty('--i', i));
+  });
+  $$('[data-stagger]').forEach((g) => [...g.children].forEach((c, i) => c.style.setProperty('--d', `${waveDelay(i)}ms`)));
+
+  const targets = $$('[data-reveal], [data-split], [data-stagger]');
+  const show = (el) => el.setAttribute('data-visible', '');
+  if (!('IntersectionObserver' in window)) { targets.forEach(show); return; }
+  const io = new IntersectionObserver((entries) => entries.forEach((en) => {
+    if (en.isIntersecting) { show(en.target); io.unobserve(en.target); }
+  }), { rootMargin: '0px 0px -8% 0px', threshold: 0.1 });
+  targets.forEach((t) => io.observe(t));
+}
+
+/* Perguntas frequentes: abre e fecha com altura animada (curta, porque custa layout). */
+function initAccordions() {
+  $$('.acc details').forEach((d) => {
+    const body = $('.acc__body', d); let anim = null; let closing = false;
+    $('summary', d).addEventListener('click', (e) => {
+      if (reduceMotion || !body.animate) return;
+      e.preventDefault();
+      const opening = anim ? closing : !d.open;
+      const from = anim || !opening ? body.offsetHeight : 0;
+      if (anim) anim.cancel();
+      d.open = true; closing = !opening;
+      const to = opening ? body.scrollHeight : 0;
+      anim = body.animate([{ height: `${from}px`, opacity: opening ? 0 : 1 }, { height: `${to}px`, opacity: opening ? 1 : 0 }], { duration: opening ? 260 : 200, easing: EASE_OUT });
+      anim.onfinish = () => { if (!opening) d.open = false; closing = false; anim = null; };
+    });
+  });
+}
+
 initChrome();
 Drawer.init();
 Cart.render();
 initHome();
 initProduct();
+initAccordions();
+initMotion();
+window.__shotz = true;

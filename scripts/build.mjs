@@ -17,6 +17,7 @@ export function build() {
   const { store, products, kit } = data;
   const cdn = (f, w) => `${store.cdn}${f}?width=${w}`;
   const partials = {
+    head: read('partials/head.html'),
     sprite: read('partials/sprite.html'),
     header: read('partials/header.html'),
     footer: read('partials/footer.html'),
@@ -58,7 +59,7 @@ export function build() {
       image: p.media.slice(0, 3).map((f) => cdn(f, 1200)),
       offers: p.variants.map((v) => ({ '@type': 'Offer', sku: v.sku, price: (v.price / 100).toFixed(2), priceCurrency: store.currency, availability: 'https://schema.org/InStock', url: `${store.url}/products/${p.handle}?variant=${v.id}` })),
     })}</script>`;
-    const vars = { key, title: esc(p.title), flavor: esc(p.flavor), handle: p.handle, ogImage: cdn(p.media[0], 1200), thumb: cdn(p.media[0], 96), galleryMain, galleryThumbs, flavorOptions, reviews, jsonld };
+    const vars = { key, accent: p.accent, accentText: p.accentText, dark: p.dark, title: esc(p.title), flavor: esc(p.flavor), handle: p.handle, ogImage: cdn(p.media[0], 1200), thumb: cdn(p.media[0], 96), galleryMain, galleryThumbs, flavorOptions, reviews, jsonld };
     const html = includes(template).replace(/\{\{(\w+)\}\}/g, (_, k) => {
       if (!(k in vars)) throw new Error(`Variável não definida no produto: ${k}`);
       return vars[k];

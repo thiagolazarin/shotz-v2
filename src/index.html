@@ -11,12 +11,7 @@
 <meta property="og:description" content="23g de proteína em 100ml. Dois goles e pronto.">
 <meta property="og:image" content="https://meushotz.com.br/cdn/shop/files/hf_20261118_124227_58ee74b9-6a03-4fc8-aae4-044dbf78b17c.png?width=1200">
 <meta name="theme-color" content="#f4f1ea">
-<link rel="icon" href="https://meushotz.com.br/cdn/shop/files/Design_sem_nome_6.png?width=64">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://meushotz.com.br">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="/css/style.css">
+<!-- @include head -->
 </head>
 <body data-page="home">
 <!-- @include sprite -->
@@ -26,36 +21,51 @@
 
   <!-- Hero -->
   <section class="hero" aria-labelledby="hero-title">
-    <div class="wrap hero__grid">
-      <div class="hero__media">
-        <video class="hero__video" autoplay muted loop playsinline preload="auto" disablepictureinpicture disableremoteplayback aria-hidden="true" tabindex="-1" data-hero-video
-          poster="https://meushotz.com.br/cdn/shop/files/preview_images/4dde7f8eaacd4de0a64aed6d240c8249.thumbnail.0000000000_1920x.jpg?v=1790611199">
-          <source src="https://meushotz.com.br/cdn/shop/videos/c/vp/4dde7f8eaacd4de0a64aed6d240c8249/4dde7f8eaacd4de0a64aed6d240c8249.HD-1080p-7.2Mbps-95795616.mp4?v=0" type="video/mp4">
-        </video>
-        <button class="hero__toggle" type="button" data-video-toggle aria-label="Pausar vídeo"><svg class="ic ic--pause"><use href="#i-pause"/></svg><svg class="ic ic--play"><use href="#i-play"/></svg></button>
-      </div>
-      <div class="hero__copy">
-        <p class="hero__eyebrow">Dois goles e pronto</p>
-        <h1 id="hero-title" class="hero__title">Criado para <span>vidas agitadas</span></h1>
-        <p class="hero__sub">23g de proteína em 100ml</p>
-        <div class="hero__ctas">
-          <a class="btn btn--blue btn--lg" href="#escolha">Quero experimentar</a>
-          <a class="link-arrow" href="/ciencia">A ciência<svg class="ic"><use href="#i-arrow"/></svg></a>
+    <div class="wrap">
+      <p class="tag hero__tag" data-reveal="fade">Dois goles e pronto</p>
+      <h1 id="hero-title" class="hero__title" data-split>Criado para <em>vidas agitadas</em></h1>
+      <div class="hero__row">
+        <div class="hero__copy" data-stagger>
+          <p class="hero__sub">23g de proteína em 100ml</p>
+          <div class="hero__ctas">
+            <a class="btn btn--ink btn--lg" href="#escolha">Quero experimentar<svg class="ic"><use href="#i-arrow"/></svg></a>
+            <a class="link-arrow" href="/ciencia">A ciência<svg class="ic"><use href="#i-arrow"/></svg></a>
+          </div>
+          <ul class="hero__facts" aria-label="Destaques">
+            <li><svg class="ic"><use href="#i-leaf"/></svg>Gosto de suco</li>
+            <li><svg class="ic"><use href="#i-clock"/></svg>Tome em 2 goles</li>
+          </ul>
         </div>
-        <ul class="hero__card" aria-label="Destaques">
-          <li><span><svg class="ic"><use href="#i-leaf"/></svg></span>Gosto de suco</li>
-          <li><span><svg class="ic"><use href="#i-clock"/></svg></span>Tome em 2 goles</li>
-        </ul>
+        <div class="hero__media" data-reveal="clip">
+          <video class="hero__video" autoplay muted loop playsinline preload="metadata" disablepictureinpicture disableremoteplayback aria-hidden="true" tabindex="-1" data-hero-video
+            poster="https://meushotz.com.br/cdn/shop/files/preview_images/4dde7f8eaacd4de0a64aed6d240c8249.thumbnail.0000000000_1920x.jpg?v=1790611199">
+            <source src="https://meushotz.com.br/cdn/shop/videos/c/vp/4dde7f8eaacd4de0a64aed6d240c8249/4dde7f8eaacd4de0a64aed6d240c8249.HD-1080p-7.2Mbps-95795616.mp4?v=0" type="video/mp4">
+          </video>
+          <button class="hero__toggle" type="button" data-video-toggle aria-label="Pausar vídeo"><svg class="ic ic--pause"><use href="#i-pause"/></svg><svg class="ic ic--play"><use href="#i-play"/></svg></button>
+        </div>
       </div>
     </div>
   </section>
 
+  <!-- Faixa de destaques (decorativa: os mesmos números aparecem logo abaixo) -->
+  <div class="mq" aria-hidden="true">
+    <div class="mq__track">
+      <ul><li>23g de proteína</li><li>100ml</li><li>95 kcal</li><li>Zero lactose</li><li>Zero gordura</li><li>Gosto de suco</li><li>Dois goles e pronto</li></ul>
+      <ul><li>23g de proteína</li><li>100ml</li><li>95 kcal</li><li>Zero lactose</li><li>Zero gordura</li><li>Gosto de suco</li><li>Dois goles e pronto</li></ul>
+    </div>
+  </div>
+
   <!-- Por que Shotz -->
-  <section class="sec stats" aria-labelledby="stats-title">
+  <section class="sec why" aria-labelledby="stats-title">
     <div class="wrap">
-      <p class="eyebrow">Por que Shotz</p>
-      <h2 id="stats-title" class="h2">A proteína que acompanha sua rotina.</h2>
-      <ul class="stats__grid">
+      <div class="why__grid">
+        <div class="why__head">
+          <p class="tag" data-reveal="fade">Por que Shotz</p>
+          <h2 id="stats-title" class="h2">A proteína que acompanha <em>sua rotina.</em></h2>
+        </div>
+        <p class="why__stmt" data-fill>A Shotz é diferente de qualquer proteína que você já experimentou. É um shot proteico com 23g de proteína e todos os aminoácidos essenciais em uma garrafa de 100ml. Tem sabor de suco e não tem textura arenosa.</p>
+      </div>
+      <ul class="nums" data-stagger>
         <li><b>23<small>g</small></b><span>Proteína enriquecida</span></li>
         <li><b>95<small>kcal</small></b><span>Por shot</span></li>
         <li><b>0<small>g</small></b><span>Gorduras</span></li>
@@ -67,14 +77,14 @@
   <!-- Escolha o seu -->
   <section class="sec shop" id="escolha" aria-labelledby="shop-title">
     <div class="wrap">
-      <div class="shop__head">
-        <h2 id="shop-title" class="h2 h2--xl">Escolha o seu</h2>
-        <p>23g de proteína em 100ml, com gosto de suco.</p>
+      <div class="sec-head">
+        <h2 id="shop-title" class="h2 h2--xl">Escolha <em>o seu</em></h2>
+        <p data-reveal>23g de proteína em 100ml, com gosto de suco.</p>
       </div>
-      <div class="shop__grid" data-choose></div>
-      <div class="bundle">
+      <div class="shop__grid" data-choose data-stagger></div>
+      <div class="bundle" data-reveal>
         <p class="bundle__t">Frete grátis <span>acima de R$ 129,90</span></p>
-        <a class="btn btn--blue" href="/produto/frutas-tropicais?caixas=2">Montar meu pedido<svg class="ic"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn--ink" href="/produto/frutas-tropicais?caixas=2">Montar meu pedido<svg class="ic"><use href="#i-arrow"/></svg></a>
       </div>
     </div>
   </section>
@@ -84,12 +94,12 @@
   <!-- Nós contra eles -->
   <section class="sec vs" aria-labelledby="vs-title">
     <div class="wrap">
-      <div class="vs__head">
-        <h2 id="vs-title" class="h2 h2--xl">Nós contra eles</h2>
-        <p>Shotz vs. whey tradicional vs. bebidas de colágeno</p>
+      <div class="sec-head">
+        <h2 id="vs-title" class="h2 h2--xl">Nós <em>contra</em> eles</h2>
+        <p data-reveal>Shotz vs. whey tradicional vs. bebidas de colágeno</p>
       </div>
       <!-- @include compare -->
-      <div class="vs__cta"><a class="btn btn--blue" href="/produto/frutas-tropicais">Quero experimentar</a></div>
+      <div class="vs__cta" data-reveal><a class="btn btn--ink btn--lg" href="/produto/frutas-tropicais">Quero experimentar<svg class="ic"><use href="#i-arrow"/></svg></a></div>
     </div>
   </section>
 
@@ -97,25 +107,27 @@
   <section class="sec sci" id="ciencia" aria-labelledby="sci-title">
     <div class="wrap sci__grid">
       <div class="sci__copy">
-        <p class="eyebrow eyebrow--light">A ciência</p>
-        <h2 id="sci-title" class="h2 h2--xl">Shotz <span>Proteína + Inovação</span></h2>
-        <p class="sci__text">Com a consistência de uma bebida leve, saborosa e em apenas 100ml, evoluímos seu jeito de bater a meta de proteína.</p>
-        <ul class="sci__feats">
-          <li><span><svg class="ic"><use href="#i-bolt"/></svg></span>Proteína diária</li>
-          <li><span><svg class="ic"><use href="#i-drop"/></svg></span>Textura leve</li>
-          <li><span><svg class="ic"><use href="#i-heart"/></svg></span>Nutrientes essenciais</li>
-        </ul>
-        <ul class="sci__checks">
-          <li><svg class="ic"><use href="#i-check"/></svg>23g de proteína por shot</li>
-          <li><svg class="ic"><use href="#i-check"/></svg>Aminoácidos essenciais</li>
-          <li><svg class="ic"><use href="#i-check"/></svg>Apenas 95kcal por dose</li>
-        </ul>
-        <div class="sci__btns">
-          <a class="btn btn--light" href="/ciencia">A ciência<svg class="ic"><use href="#i-arrow"/></svg></a>
-          <a class="link-arrow link-arrow--light" href="/produto/frutas-tropicais">Experimente agora<svg class="ic"><use href="#i-arrow"/></svg></a>
+        <p class="tag tag--light" data-reveal="fade">A ciência</p>
+        <h2 id="sci-title" class="h2 h2--xl">Shotz <span>Proteína + <em>Inovação</em></span></h2>
+        <div data-stagger>
+          <p class="sci__text">Com a consistência de uma bebida leve, saborosa e em apenas 100ml, evoluímos seu jeito de bater a meta de proteína.</p>
+          <ul class="sci__feats">
+            <li><span><svg class="ic"><use href="#i-bolt"/></svg></span>Proteína diária</li>
+            <li><span><svg class="ic"><use href="#i-drop"/></svg></span>Textura leve</li>
+            <li><span><svg class="ic"><use href="#i-heart"/></svg></span>Nutrientes essenciais</li>
+          </ul>
+          <ul class="sci__checks">
+            <li><svg class="ic"><use href="#i-check"/></svg>23g de proteína por shot</li>
+            <li><svg class="ic"><use href="#i-check"/></svg>Aminoácidos essenciais</li>
+            <li><svg class="ic"><use href="#i-check"/></svg>Apenas 95kcal por dose</li>
+          </ul>
+          <div class="sci__btns">
+            <a class="btn btn--light" href="/ciencia">A ciência<svg class="ic"><use href="#i-arrow"/></svg></a>
+            <a class="link-arrow link-arrow--light" href="/produto/frutas-tropicais">Experimente agora<svg class="ic"><use href="#i-arrow"/></svg></a>
+          </div>
         </div>
       </div>
-      <div class="sci__art">
+      <div class="sci__art" data-reveal="scale">
         <div class="sci__disc">
           <img src="https://meushotz.com.br/cdn/shop/files/shotzrodas.png?width=900" alt="" loading="lazy" width="900" height="900">
           <ul class="sci__pills">

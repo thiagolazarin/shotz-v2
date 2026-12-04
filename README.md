@@ -31,6 +31,13 @@ Abra http://localhost:3000. Ao salvar um arquivo em `src/`, o site é gerado de 
 | `src/js/main.js` | Carrinho, faixas de quantidade, galeria, menu |
 | `src/img/` | Garrafas recortadas (fundo transparente) usadas nos cards e no comparativo |
 
+## Visual e movimento
+
+- **Tipografia:** títulos em Bricolage Grotesque (condensada, caixa alta), destaques em Instrument Serif itálica (use `<em>` dentro do título), texto em Geist e rótulos pequenos em Geist Mono. As fontes são carregadas em `src/partials/head.html`.
+- **Cores e curvas:** ficam no topo de `src/css/style.css` (`:root`). As três curvas de animação são `--ease-out`, `--ease-in-out` e `--ease-drawer`.
+- **Entradas ao rolar:** basta marcar o HTML. `data-reveal` (sobe e aparece), `data-reveal="fade"`, `data-reveal="clip"` (foto ou vídeo abre de cima para baixo), `data-stagger` (os filhos entram em sequência) e `data-fill` (o texto acende conforme a rolagem). Títulos com a classe `h2` sobem palavra por palavra sozinhos.
+- **Regras seguidas:** só `transform`, `opacity` e `clip-path` são animados; efeitos de hover valem apenas para mouse; quem pede "reduzir movimento" no sistema recebe só transições de opacidade.
+
 As fotos e o vídeo vêm do servidor de imagens da loja (`meushotz.com.br/cdn/...`).
 O vídeo do topo usa a versão 1080p, a maior que a Shopify gera para esse arquivo. Ele aparece num card do tamanho do arquivo (não é ampliado nem escurecido), pausa quando sai da tela e tem botão de pausar.
 Para trocar uma foto, troque o nome do arquivo em `src/data/store.json` ou no HTML.
