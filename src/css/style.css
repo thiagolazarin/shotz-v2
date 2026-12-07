@@ -244,7 +244,13 @@ s { text-decoration-thickness: 1px; }
 /* Escolha o seu */
 .shop { padding-top: 0; }
 .shop__grid { display: grid; gap: 72px 16px; margin-top: clamp(72px, 8vw, 112px); }
-@media (min-width: 750px) { .shop__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* Lado a lado cada cartão fica estreito: nome, garrafa e números encolhem um pouco para não se tocarem. */
+@media (min-width: 750px) {
+  .shop__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .shop__grid .pc__title { font-size: clamp(24px, 3.3vw, 58px); }
+  .shop__grid .pc__art { width: clamp(128px, 17.5vw, 262px); }
+  .shop__grid .pc__stats { gap: clamp(16px, 2vw, 40px); }
+}
 .pc { position: relative; display: flex; flex-direction: column; min-height: clamp(440px, 46vw, 620px); padding: clamp(22px, 2.6vw, 36px); border-radius: var(--r-lg); color: #fff; background: radial-gradient(90% 70% at 88% 8%, color-mix(in srgb, var(--acc) 38%, transparent), transparent 62%), var(--pc-bg); isolation: isolate; }
 .pc::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: radial-gradient(70% 60% at 80% 20%, color-mix(in srgb, var(--acc) 46%, transparent), transparent 70%); opacity: 0; transition: opacity 500ms ease; }
 .pc__top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; max-width: 58%; }
@@ -252,10 +258,11 @@ s { text-decoration-thickness: 1px; }
 .pc__reviews { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: 13px; color: rgba(255, 255, 255, .8); }
 .pc__reviews span { display: flex; color: var(--yellow); }
 .pc__reviews .ic { width: 13px; height: 13px; fill: currentColor; stroke: none; }
-.pc__title { margin-top: 20px; max-width: 60%; font-family: var(--display); font-size: clamp(27px, 3.7vw, 58px); font-weight: 800; line-height: .86; letter-spacing: -.025em; text-transform: uppercase; }
+/* Em telas estreitas o nome e a garrafa encolhem juntos, para o nome não passar por baixo dela. */
+.pc__title { margin-top: 20px; max-width: 60%; font-family: var(--display); font-size: clamp(clamp(20px, 7.2vw, 27px), 3.7vw, 58px); font-weight: 800; line-height: .86; letter-spacing: -.025em; text-transform: uppercase; }
 .pc__title small { display: block; font-family: var(--accent); font-style: italic; font-weight: 300; font-size: .42em; line-height: 1; letter-spacing: -.01em; text-transform: none; margin-bottom: .2em; color: rgba(255, 255, 255, .86); }
 .pc__title span { display: block; color: var(--acc-light); }
-.pc__art { position: absolute; top: clamp(-64px, -5vw, -36px); right: clamp(10px, 3.4vw, 52px); width: clamp(128px, 19vw, 262px); pointer-events: none; --drift: 18px; }
+.pc__art { position: absolute; top: clamp(-64px, -5vw, -36px); right: clamp(10px, 3.4vw, 52px); width: clamp(clamp(100px, 34vw, 128px), 19vw, 262px); pointer-events: none; --drift: 18px; }
 .pc__bottle { width: 100%; height: auto; transform: rotate(8deg); transform-origin: 50% 80%; filter: drop-shadow(0 28px 28px rgba(0, 0, 0, .42)); transition: transform 700ms var(--ease-out); }
 .pc__stats { z-index: 1; display: flex; gap: clamp(18px, 3vw, 40px); margin-top: auto; padding-top: 40px; }
 .pc__stats b { display: block; font-family: var(--display); font-size: clamp(24px, 2.56vw, 35px); font-weight: 700; letter-spacing: -.02em; line-height: 1; }
