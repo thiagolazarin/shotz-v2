@@ -10,6 +10,8 @@ const src = join(root, 'src');
 const out = join(root, 'public');
 const read = (p) => readFileSync(join(src, p), 'utf8');
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+// Palavra longa demais para o cartão de sabor em celular estreito: ganha um ponto de quebra opcional (hífen só aparece se quebrar).
+const soft = (s) => s.replace(/experimentação/gi, (w) => `${w.slice(0, 9)}&shy;${w.slice(9)}`);
 
 export function build() {
   const t0 = Date.now();
@@ -51,7 +53,7 @@ export function build() {
       `<button type="button" data-gal-thumb aria-label="Ver foto ${i + 1}" aria-current="${i === 0}"><img src="${cdn(f, 200)}" alt="" width="100" height="100" loading="lazy"></button>`).join('');
     const flavorOptions = Object.entries(products).map(([k, o]) =>
       `<a class="flv" href="/produto/${k}" data-flv="${k}" ${k === key ? 'aria-current="true"' : ''}><img src="${cdn(o.tile, 300)}" alt="" width="150" height="150" loading="lazy"><span>${esc(o.flavor)}</span></a>`).join('') +
-      `<a class="flv${kit.available ? '' : ' flv--off'}" href="${kit.url}" ${kit.available ? '' : 'aria-disabled="true" tabindex="-1"'}><img src="${cdn(kit.icon, 300)}" alt="" width="150" height="150" loading="lazy"><span>${esc(kit.title)}${kit.available ? '' : '<small>Esgotado</small>'}</span></a>`;
+      `<a class="flv${kit.available ? '' : ' flv--off'}" href="${kit.url}" ${kit.available ? '' : 'aria-disabled="true" tabindex="-1"'}><img src="${cdn(kit.icon, 300)}" alt="" width="150" height="150" loading="lazy"><span>${soft(esc(kit.title))}${kit.available ? '' : '<small>Esgotado</small>'}</span></a>`;
     const stars = '<svg class="ic"><use href="#i-star"/></svg>'.repeat(5);
     const reviews = p.reviews ? `<a class="bb__reviews" href="${store.url}/products/${p.handle}"><span class="bb__stars" aria-hidden="true">${stars}</span>${p.reviews} avaliações na loja</a>` : '';
     const jsonld = `<script type="application/ld+json">${JSON.stringify({

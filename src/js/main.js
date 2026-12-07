@@ -312,7 +312,7 @@ function initProduct() {
         <input class="tier__input" type="radio" name="boxes" value="${v.boxes}" ${v.boxes === state.boxes ? 'checked' : ''}>
         ${i === best ? '<span class="tier__badge">Melhor preço</span>' : ''}
         <span class="tier__name">${plural(v.boxes, 'caixa', 'caixas')}</span>
-        <span class="tier__per">${fmt(Math.round(per[i]))}/shot</span>
+        <span class="tier__per"><span>${fmt(Math.round(per[i]))}</span><span>/shot</span></span>
         <span class="tier__dot" aria-hidden="true"></span>
         <span class="tier__chips">${chips.map((c) => `<span>${c}</span>`).join('')}</span>
       </label>`;

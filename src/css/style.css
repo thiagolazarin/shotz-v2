@@ -339,6 +339,7 @@ s { text-decoration-thickness: 1px; }
 
 /* Proteína em dois goles */
 .cta__card { position: relative; display: grid; overflow: hidden; border-radius: clamp(24px, 3vw, 40px); background: var(--blue); color: var(--ink); --em: var(--ink); }
+.cta__card > * { min-width: 0; }
 .cta__copy { position: relative; z-index: 1; padding: clamp(28px, 5vw, 72px); }
 .cta__card .h2--xl { font-size: clamp(35px, 5.12vw, 83px); }
 .cta__card .h2 em { display: block; }
@@ -378,11 +379,12 @@ s { text-decoration-thickness: 1px; }
 /* Rodapé */
 .ftr { background: var(--ink); color: var(--bone); padding-top: clamp(56px, 7vw, 96px); overflow: hidden; }
 .ftr__top { display: grid; gap: 48px; }
+.ftr__top > * { min-width: 0; }
 .ftr__news h2 { font-family: var(--display); font-size: clamp(24px, 2.72vw, 37px); font-weight: 700; line-height: .96; text-transform: uppercase; letter-spacing: -.02em; max-width: 14ch; }
 .ftr__news > p { margin-top: 12px; color: var(--mute-dark); }
 .ftr__field { display: flex; align-items: center; gap: 8px; margin-top: 24px; max-width: 480px; padding: 6px 6px 6px 22px; border-radius: 999px; border: 1px solid var(--line-dark); transition: border-color 200ms ease; }
 .ftr__field:focus-within { border-color: var(--bone); }
-.ftr__field input { flex: 1; min-width: 0; min-height: 44px; border: 0; background: none; color: var(--bone); outline: none; }
+.ftr__field input { flex: 1 1 0; width: 0; min-width: 0; min-height: 44px; border: 0; background: none; color: var(--bone); outline: none; }
 .ftr__field input::placeholder { color: var(--mute-dark); }
 .ftr__field .btn { min-height: 44px; padding-inline: 20px; background: var(--bone); color: var(--ink); }
 .ftr__msg { min-height: 1.5em; margin-top: 10px; font-size: 14px; color: var(--sky); }
@@ -483,7 +485,9 @@ body.has-sticky .wa { bottom: 104px; }
 .tier__input { position: absolute; opacity: 0; width: 1px; height: 1px; }
 .tier__badge { position: absolute; top: -10px; left: 50%; transform: translateX(-50%); padding: 3px 8px; border-radius: 999px; background: var(--blue-btn); color: #fff; font-family: var(--label); font-weight: 600; font-size: 10px; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
 .tier__name { font-family: var(--display); font-size: clamp(15px, 1.44vw, 19px); font-weight: 700; line-height: 1; text-transform: uppercase; letter-spacing: -.01em; }
-.tier__per { font-size: 13px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.tier > * { min-width: 0; }
+.tier__per { font-size: 13px; color: var(--ink-2); font-variant-numeric: tabular-nums; line-height: 1.3; }
+.tier__per span { display: inline-block; white-space: nowrap; }
 .tier__chips { display: grid; gap: 2px; margin-top: 8px; }
 .tier__chips span { font-size: 12px; font-weight: 600; color: var(--green); line-height: 1.3; }
 .tiers__hint { margin-top: 12px; font-size: 13.5px; color: var(--ink-2); }
@@ -494,7 +498,10 @@ body.has-sticky .wa { bottom: 104px; }
 .flv { display: grid; gap: 8px; padding: 6px 6px 10px; border-radius: var(--r); background: var(--paper); box-shadow: inset 0 0 0 1px var(--line); text-align: center; font-size: 13px; font-weight: 500; line-height: 1.25; text-decoration: none; min-width: 0; transition: box-shadow 200ms ease, transform 160ms var(--ease-out); }
 .flv:active { transform: scale(.98); }
 .flv img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 11px; background: var(--bone-2); }
-.flv span { display: grid; overflow-wrap: anywhere; }
+.flv > * { min-width: 0; }
+/* O ponto de quebra opcional do nome do kit só vale onde a palavra não cabe inteira (ver o bloco de 359px no fim). */
+.flv span { display: block; hyphens: none; overflow-wrap: break-word; }
+.flv small { display: block; }
 .flv small { font-family: var(--label); font-weight: 600; font-size: 10px; color: #a3361f; text-transform: uppercase; letter-spacing: .06em; }
 .flv[aria-current="true"] { background: var(--white); box-shadow: inset 0 0 0 2px var(--ink); }
 .flv--off { opacity: .55; pointer-events: none; }
@@ -716,3 +723,21 @@ body.has-sticky .wa { bottom: 104px; }
   .tier__badge { padding: 3px 7px; font-size: 9px; letter-spacing: .03em; }
   .flv { padding-inline: 4px; font-size: 12px; }
 }
+
+/* Celulares estreitos (320 a 379px): menos respiro lateral para o conteúdo caber sem encostar nas bordas */
+@media (max-width: 379px) {
+  .btn--lg { padding-inline: 22px; }
+  .bb__stats li { padding: 12px 4px 12px 10px; font-size: 11.5px; }
+  .bb__stats b { font-size: 21px; }
+  .tiers { gap: 6px; }
+  .tier { padding: 16px 8px 12px; }
+  .tier__chips span { font-size: 11.5px; }
+  .bb__add { padding-inline: 14px; font-size: 15px; }
+  .bb__add .ic { display: none; }
+  .ftr__field { padding-left: 16px; }
+  .ftr__field .btn { padding-inline: 16px; }
+  .sticky { gap: 8px; padding-left: 18px; }
+  .sticky__img { display: none; }
+  .sticky .btn { padding-inline: 16px; }
+}
+@media (max-width: 359px) { .flv span { hyphens: manual; } }
